@@ -43,21 +43,18 @@ jobs:
         run: |
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses
 
+      - name: Create tools symlink for buildozer/p4a compatibility
+        run: |
+          # Buildozer/p4a expects sdkmanager at $ANDROID_HOME/tools/bin/sdkmanager
+          # but modern SDK puts it at cmdline-tools/latest/bin/sdkmanager
+          sudo mkdir -p $ANDROID_HOME/tools/bin
+          sudo ln -sf ../cmdline-tools/latest/bin/sdkmanager $ANDROID_HOME/tools/bin/sdkmanager
+          sudo ln -sf ../cmdline-tools/latest/bin/avdmanager $ANDROID_HOME/tools/bin/avdmanager
+
       - name: Install Buildozer
         run: |
           pip install --user buildozer
           echo "$HOME/.local/bin" >> $GITHUB_PATH
-
-      - name: Initialize buildozer SDK and accept licenses
-        run: |
-          cd ${{ github.workspace }}
-          # First run creates the SDK structure
-          buildozer android debug 2>&1 | head -50 || true
-          # Now accept licenses in buildozer's SDK
-          BUILDOZER_SDK="$HOME/.buildozer/android/platform/android-sdk"
-          if [ -d "$BUILDOZER_SDK/cmdline-tools/latest/bin" ]; then
-            yes | "$BUILDOZER_SDK/cmdline-tools/latest/bin/sdkmanager" --licenses
-          fi
 
       - name: Build Debug APK
         env:
