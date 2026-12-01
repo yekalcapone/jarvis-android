@@ -1,0 +1,32 @@
+[build-system]
+requires = ["flet-build"]
+build-backend = "flet_build.backend"
+
+[project]
+name = "jarvis"
+version = "1.0.0"
+description = "JARVIS Android - Kişisel AI Asistanı"
+readme = "README.md"
+authors = [{name = "Yekalcapone"}]
+license = {text = "MIT"}
+requires-python = ">=3.9"
+dependencies = [
+    "flet>=0.25.0",
+    "google-genai",
+    "opencv-python-headless",
+    "SpeechRecognition",
+    "psutil",
+    "Pillow",
+    "requests",
+    "cryptography",
+    "pyaudio",
+    "android-permissions",
+    "plyer",
+]
+
+[tool.flet-build]
+android = { }
+ios = { }
+macos = { }
+linux = { }
+windows = { }

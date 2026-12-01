@@ -1,0 +1,12 @@
+# JARVIS Android — Flet tabanlı
+flet>=0.25.0
+google-genai
+opencv-python-headless
+SpeechRecognition
+psutil
+Pillow
+requests
+cryptography
+pyaudio
+# Android-specific (plyer includes android permissions)
+plyer
