@@ -47,10 +47,12 @@ jobs:
         run: |
           # Buildozer/p4a expects sdkmanager at $ANDROID_HOME/tools/bin/sdkmanager
           # but modern SDK puts it at cmdline-tools/latest/bin/sdkmanager
-          # Copy the executables to maintain compatibility
+          # Copy the tools directory structure including lib JARs for compatibility
           sudo mkdir -p $ANDROID_HOME/tools/bin
           sudo cp $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager $ANDROID_HOME/tools/bin/sdkmanager
           sudo cp $ANDROID_HOME/cmdline-tools/latest/bin/avdmanager $ANDROID_HOME/tools/bin/avdmanager
+          # Copy lib JARs needed by the shell scripts
+          sudo cp -r $ANDROID_HOME/cmdline-tools/latest/lib $ANDROID_HOME/tools/lib
 
       - name: Install Buildozer
         run: |
