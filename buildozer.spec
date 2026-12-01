@@ -45,6 +45,9 @@ android.minapi = 24
 android.ndk = 25b
 android.sdk = 33
 
+# Use system Android SDK (pre-installed with licenses accepted)
+android.sdk_path = /usr/local/lib/android/sdk
+
 # Gradle
 android.gradle_dependencies =
 
