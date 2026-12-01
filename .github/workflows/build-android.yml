@@ -31,7 +31,7 @@ jobs:
             git zip unzip openjdk-17-jdk \
             libncurses6 libtinfo6 libstdc++6 zlib1g \
             python3-pip \
-            libtool autoconf automake pkg-config
+            libtool libtool-bin autoconf automake pkg-config
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
