@@ -37,20 +37,11 @@ jobs:
         with:
           cmdline-tools-version: latest
           accept-android-sdk-licenses: true
-          packages: 'platforms;android-33 build-tools;37.0.0 ndk;26.1.10909125 cmake;3.22.1'
+          packages: 'platforms;android-33 build-tools;37.0.0 ndk;26.1.10909125 cmake;3.22.1 tools'
 
       - name: Accept all Android SDK licenses (system SDK)
         run: |
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses
-
-      - name: Create tools directory for buildozer/p4a compatibility
-        run: |
-          # Buildozer/p4a expects sdkmanager at $ANDROID_HOME/tools/bin/sdkmanager
-          # but modern SDK puts it at cmdline-tools/latest/bin/sdkmanager
-          # Copy the tools directory structure to maintain compatibility
-          sudo mkdir -p $ANDROID_HOME/tools/bin
-          sudo cp $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager $ANDROID_HOME/tools/bin/sdkmanager
-          sudo cp $ANDROID_HOME/cmdline-tools/latest/bin/avdmanager $ANDROID_HOME/tools/bin/avdmanager
 
       - name: Install Buildozer
         run: |
