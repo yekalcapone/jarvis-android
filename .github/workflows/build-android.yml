@@ -60,6 +60,17 @@ jobs:
           pip install --user buildozer
           echo "$HOME/.local/bin" >> $GITHUB_PATH
 
+      - name: Setup libtool for build
+        run: |
+          libtoolize --force --copy --automake
+          aclocal -I /usr/share/aclocal
+          autoconf
+
+      - name: Install Buildozer
+        run: |
+          pip install --user buildozer
+          echo "$HOME/.local/bin" >> $GITHUB_PATH
+
       - name: Build Debug APK
         env:
           ANDROID_SDK_ROOT: ${{ env.ANDROID_SDK_ROOT }}
